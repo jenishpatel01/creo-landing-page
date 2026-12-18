@@ -1,0 +1,126 @@
+/* GeneratingOrb, CSS renderer. All sizes derive from --size so the orb scales cleanly. */
+.root {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  isolation: isolate;
+}
+
+/* Two halos cross-fade so the glow drifts between the main and alt colours. */
+.halo,
+.haloAlt {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  filter: blur(calc(var(--size) * 0.1));
+  z-index: -1;
+}
+.halo {
+  background: radial-gradient(circle, var(--halo) 0%, transparent 62%);
+  animation: breathe calc(var(--duration) * 2) ease-in-out infinite;
+}
+.haloAlt {
+  background: radial-gradient(circle, var(--halo-alt) 0%, transparent 58%);
+  animation: breathe-alt calc(var(--duration) * 2) ease-in-out infinite;
+}
+
+.orb {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 62%, var(--core) 0%, var(--core-alt) 78%);
+  box-shadow:
+    0 0 calc(var(--size) * 0.22) color-mix(in srgb, var(--halo) 45%, transparent),
+    inset 0 0 calc(var(--size) * 0.14 * var(--depth)) rgb(0 0 0 / 0.55);
+}
+.swirl,
+.swirlAlt {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.swirl {
+  inset: -28%;
+  background: conic-gradient(from 0deg, var(--halo), var(--core), var(--halo-alt), var(--core-alt), var(--halo));
+  filter: blur(calc(var(--size) * 0.085));
+  opacity: 0.8;
+  animation: spin calc(8s / var(--speed)) linear infinite;
+}
+.swirlAlt {
+  inset: -12%;
+  background: conic-gradient(from 120deg, transparent 0 20%, var(--halo-alt) 30%, transparent 45% 62%, var(--halo) 75%, transparent 88%);
+  filter: blur(calc(var(--size) * 0.05));
+  opacity: 0.65;
+  animation: spin calc(5.5s / var(--speed)) linear infinite reverse;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 118%, transparent 32%, rgb(0 0 0 / calc(0.5 * var(--depth))) 92%);
+}
+.highlight {
+  position: absolute;
+  left: 17%;
+  top: 9%;
+  width: 44%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--highlight) 70%, transparent), transparent);
+  filter: blur(calc(var(--size) * 0.02));
+  opacity: calc(0.35 + 0.35 * var(--depth));
+}
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 calc(var(--size) * 0.006) calc(var(--size) * 0.02) color-mix(in srgb, var(--highlight) 55%, transparent);
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  color: var(--text);
+  font-size: calc(var(--size) * 0.072 * var(--text-size));
+  font-weight: 600;
+  letter-spacing: calc(var(--tracking) * 1em);
+  text-shadow: 0 1px calc(var(--size) * 0.04) rgb(0 0 0 / 0.45);
+}
+.letter {
+  display: inline-block;
+  white-space: pre;
+  opacity: var(--rest);
+  animation: pop var(--duration) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--stagger));
+}
+
+.paused,
+.paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.06); }
+}
+@keyframes breathe-alt {
+  0%, 100% { opacity: 0.15; transform: scale(0.94); }
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+@keyframes pop {
+  0%, 100% { opacity: var(--rest); transform: translateY(0) scale(1); }
+  14% { opacity: 1; transform: translateY(-8%) scale(var(--pop)); }
+  32% { opacity: var(--rest); transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root { animation: none !important; }
+  .letter { opacity: 1; }
+}

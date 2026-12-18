@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CREO — animated landing page template
 
-## Getting Started
+A fully animated landing page for a creator productivity platform ("Make your creativity count."), built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, GSAP and Lenis.
 
-First, run the development server:
+## What's inside
+
+- Animated hero with a live glow background (drawn in a Web Worker, so scrolling and the cursor stay smooth)
+- Scroll-typing story section, product mockup, pinned "A day in CREO" timeline
+- Use cases, principles, roadmap, pricing (monthly / yearly toggle) and FAQ
+- Pixel cat cursor on desktop, native cursor on touch devices
+- Responsive layouts and a `prefers-reduced-motion` mode
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Copy and section content: `src/lib/content.ts` and `src/components/sections/`
+- Photos: `src/lib/images.ts` (hot-linked from Unsplash; replace them with your own, see `IMAGE-CREDITS.md`)
+- Brand colours and fonts: `src/app/globals.css`, `src/app/layout.tsx`
+- Deploy: import the repo into [Vercel](https://vercel.com/new)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The pricing, testimonials, brands and statistics on the page are sample content. Replace them before going live.
 
-## Learn More
+## Credits and licences
 
-To learn more about Next.js, take a look at the following resources:
+- Predictive Arc background adapted from [ThreeUI](https://github.com/MengTo/threeui), MIT, Copyright (c) 2026 Meng To (`THREEUI-LICENSE.txt`)
+- Border-beam CSS by Jakub Antalik, MIT (notice in `src/app/globals.css`)
+- Photos: Unsplash, see `IMAGE-CREDITS.md`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Want this template set up for you?
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Email jenishgajera8@gmail.com or message +91 88618 42986 on WhatsApp. I can deploy it on Vercel so you get the live site, then make it yours.
